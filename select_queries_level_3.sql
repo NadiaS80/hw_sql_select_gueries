@@ -37,4 +37,4 @@ select al.name from Album al
 join Song s on al.id = s.album_id
 group by al.name
 order by count(s.name)
-limit 2;
+fetch first 1 rows with ties;
