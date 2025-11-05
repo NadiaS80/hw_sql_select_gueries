@@ -24,7 +24,7 @@ group by a.name;
 --все исполнители, которые не выпустили альбомы в 2020 году
 
 select name_nickname from Artist a
-where id not in (
+where a.id not in (
     select ar.id from Artist ar
     join Artist_Album aa on ar.id = aa.artist_id
     join Album al on aa.album_id = al.id
