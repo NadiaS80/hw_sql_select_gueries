@@ -23,4 +23,7 @@ where name_nickname not like '% %';
 --название треков, которые содержат слово «мой» или «my»
 
 select distinct name from Song
-where name ilike '%my%' or name ilike '%мой%';
+where name ilike '% my %' or name ilike '% мой %'
+or name ilike '% my' or name ilike '% мой'
+or name ilike 'my %' or name ilike 'мой %'
+or name ilike 'my' or name ilike 'мой';

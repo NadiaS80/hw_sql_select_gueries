@@ -2,12 +2,12 @@
 
 --названия альбомов, в которых присутствуют исполнители более чем одного жанра
 
-select al.name from Album al
+select distinct al.name from Album al
 join Artist_Album aa on al.id = aa.album_id
 join Artist ar on aa.artist_id = ar.id
 join Genre_Artist ga on ar.id = ga.artist_id
 join Genre g on ga.genre_id = g.id
-group by al.name
+group by ar.id, al.id
 having count(g.name) > 1;
 
 
@@ -30,11 +30,14 @@ where s.duration = (select min(duration) from Song)
 group by ar.name_nickname;
 
 
-
 --названия альбомов, содержащих наименьшее количество треков
 
 select al.name from Album al
 join Song s on al.id = s.album_id
-group by al.name
-order by count(s.name)
-fetch first 1 rows with ties;
+group by al.id
+having count(s.id) = (
+    select count(s.id) from Song s
+    group by album_id
+    order by 1
+    limit 1    
+);

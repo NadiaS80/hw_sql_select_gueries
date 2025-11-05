@@ -9,11 +9,9 @@ group by g.name;
 
 --количество треков, вошедших в альбомы 2019–2020 годов
 
-select a.name, count(s.name) from Album a
+select count(s.name) from Album a
 join Song s on a.id = s.album_id
-where a.year_of_release between 2019 and 2020
-group by a.name;
-
+where a.year_of_release between 2019 and 2020;
 
 
 --средняя продолжительность треков по каждому альбому
@@ -23,15 +21,15 @@ join Song s on a.id = s.album_id
 group by a.name;
 
 
-
 --все исполнители, которые не выпустили альбомы в 2020 году
 
 select name_nickname from Artist a
-left join Artist_Album aa on a.id = aa.artist_id
-left join Album al on aa.album_id = al.id and al.year_of_release = 2020
-where year_of_release is null
-group by name_nickname;
-
+where id not in (
+    select ar.id from Artist ar
+    join Artist_Album aa on ar.id = aa.artist_id
+    join Album al on aa.album_id = al.id
+    where year_of_release = 2020
+);
 
 
 --названия сборников, в которых присутствует конкретный исполнитель (выберите его сами)
